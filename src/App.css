@@ -1,0 +1,222 @@
+.app {
+  max-width: 720px;
+  width: 100%;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.controls button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #2a2a4e;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.controls button:hover {
+  background: #3a3a6e;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
+
+.disk-selector select {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background: #2a2a4e;
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+.disk-selector select:focus-visible {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+.status {
+  margin: 8px 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.status-playing {
+  color: #888;
+}
+
+.status-invalid {
+  color: #e74c3c;
+}
+
+.status-solved {
+  color: #2ecc71;
+  font-size: 1.4rem;
+}
+
+.board {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 260px;
+  border-bottom: 4px solid #555;
+  margin-top: 12px;
+}
+
+.tower {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  max-width: 220px;
+  height: 100%;
+  padding: 8px 4px 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.tower:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tower-selected {
+  background: #2a2a4e !important;
+  border-color: #3498db !important;
+}
+
+.tower:focus-visible {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
+
+.peg {
+  position: relative;
+  width: 4px;
+  height: 100%;
+  background: #555;
+  border-radius: 2px;
+}
+
+.disks {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+}
+
+.disk {
+  height: 22px;
+  border-radius: 6px;
+  min-width: 28px;
+  transition: transform 0.1s;
+}
+
+.tower-selected .disk {
+  transform: translateY(-4px);
+}
+
+.tower-label {
+  position: absolute;
+  bottom: -28px;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.tower {
+  position: relative;
+}
+
+/* Move log panel */
+.log-panel {
+  margin-top: 20px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #1e1e3a;
+  padding: 12px;
+}
+
+.log-title {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.log-list {
+  list-style: decimal;
+  padding-left: 24px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.log-entry {
+  padding: 2px 0;
+}
+
+.log-disk {
+  font-size: 0.7rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .app {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .board {
+    height: 200px;
+  }
+
+  .disk {
+    height: 18px;
+  }
+
+  .stats {
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+}
